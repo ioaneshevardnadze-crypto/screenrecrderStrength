@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "screenrecrderstrength",
+  "version": "${version}",
+  "name": "screenrecrderStrength",
+  "description": "In-game recorder: POV video, hotbar, GUI/inventory, game sounds, microphone and voice chat.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.screenrecrderstrength.ScreenRecrderStrengthClient"] },
+  "mixins": ["screenrecrderstrength.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
