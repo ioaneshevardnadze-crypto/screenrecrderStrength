@@ -1,34 +1,28 @@
-# screenrecrderStrength (Fabric, Minecraft 1.21.11)
+# StrengthClipper (Fabric, Minecraft 1.21.11)
 
-Press **F9** in game to start / stop recording (changeable in Controls).
+Red **S** button on the main menu (next to Mods) and on the pause menu opens the mod menu:
+- start / stop recording
+- video FPS: 30 / 60 / 80 / 100
+- Clipper ON / OFF
+- two sections: Videos (long recordings) and Medal Clips (clipper), click a video to play it
 
-Records into `.minecraft/screenrecrderStrength/<date>/`:
-- `video.mp4`      full screen: world, hotbar, HUD, inventory, chat (exactly what you see)
-- `game_audio.wav` what you hear: game sounds + Simple Voice Chat voices
-- `mic.wav`        your own voice
-- `final.mp4`      video + both audio tracks mixed
-- `markers.txt`    timestamps of inventory open/close
+## Keys (changeable in Controls)
+- **F9** start / stop recording
+- **F6 / F7 / F8** save the last **15 / 30 / 60 seconds** as a clip (Clipper must be ON)
+
+## Folders (.minecraft/StrengthClipper/)
+- `Videos/` the long recordings (F9), plus `.markers.txt` with inventory open/close times
+- `Medal Clips/` everything saved with the clipper (F6/F7/F8)
+- `_buffer/` temporary files (cleaned automatically)
+
+The S menu has the same two sections on the right: **Videos** and **Medal Clips**.
 
 ## Requirements
-1. Java 21, Fabric Loader 0.18.4+, Fabric API 0.141.1+1.21.11
-2. **ffmpeg** installed and on PATH (or set `ffmpegPath` in config)
-3. For game sounds: enable a loopback device in your OS
-   - Windows: Sound settings > Recording > right click > Show disabled devices > enable **Stereo Mix**
-   - Otherwise install VB-Cable / BlackHole (mac) / PulseAudio monitor (Linux) and put part of its name in `gameAudioDevice`
+Java 21, Fabric Loader 0.18.4+, Fabric API 0.141.1+1.21.11, **ffmpeg** on PATH.
+Game sounds need a loopback device (Windows "Stereo Mix" or VB-Cable, see config `gameAudioDevice`).
 
-Config: `config/screenrecrderstrength.properties`
-
-## Keeping your FPS high
-Recording always costs something, but this mod keeps it small: the game thread only requests a copy of the frame,
-all encoding runs on a background thread / in ffmpeg, and frames are dropped instead of slowing the game.
-To make it even lighter:
-- `videoEncoder=h264_nvenc` (NVIDIA) / `h264_amf` (AMD) / `h264_qsv` (Intel): encodes on the GPU, almost free for the CPU
-- `downscale=2`: records at half width/height (4x fewer pixels)
-- `fps=30` (or 24): record fewer frames per second
-
-## Build
-Install JDK 21, open a terminal in this folder, then:
-- Windows: `gradlew.bat build`
-- Mac/Linux: `./gradlew build`
-
-Your mod is `build/libs/screenrecrderStrength-1.0.0.jar` (NOT the -sources jar). Put it in `.minecraft/mods/` together with Fabric API.
+## Keeping FPS high
+Config `config/strengthclipper.properties`:
+- `videoEncoder=h264_nvenc` / `h264_amf` / `h264_qsv` (GPU encoding)
+- `downscale=2` (half resolution)
+- Clipper ON encodes all the time, so use a GPU encoder or leave it OFF when you do not need it.

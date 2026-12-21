@@ -1,0 +1,7 @@
+{
+  "key.strengthclipper.toggle": "Start / Stop Recording",
+  "key.strengthclipper.clip15": "Clip last 15 seconds",
+  "key.strengthclipper.clip30": "Clip last 30 seconds",
+  "key.strengthclipper.clip60": "Clip last 60 seconds",
+  "key.category.strengthclipper.main": "StrengthClipper"
+}

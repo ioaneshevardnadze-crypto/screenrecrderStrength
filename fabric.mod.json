@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "strengthclipper",
+  "version": "${version}",
+  "name": "StrengthClipper",
+  "description": "StrengthClipper: in-game screen recorder and Medal-style clipper (last 15/30/60 seconds), with hotbar, inventory, game sound and microphone.",
+  "license": "MIT",
+  "icon": "assets/strengthclipper/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.strengthclipper.StrengthClipperClient"] },
+  "mixins": ["strengthclipper.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -2,8 +2,8 @@ plugins {
     id 'fabric-loom' version '1.14-SNAPSHOT'
 }
 version = project.mod_version
-group = 'com.screenrecrderstrength'
-base { archivesName = 'screenrecrderStrength' }
+group = 'com.strengthclipper'
+base { archivesName = 'StrengthClipper' }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
